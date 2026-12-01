@@ -16,6 +16,7 @@ export const ANALYTICS_EVENTS = {
   lead: "generate_lead",
   virtualPageView: "virtual_page_view",
   videoStart: "video_start",
+  newsPostOpen: "news_post_open",
   whatsappClick: "click_whatsapp",
   phoneClick: "click_phone",
   emailClick: "click_email",

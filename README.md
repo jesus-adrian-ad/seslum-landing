@@ -23,6 +23,7 @@ y sistemas para tu negocio.
 | 4 | Sectores | `feature/sectors` | ✅ Publicado | — |
 | 5 | Por qué SESLUM | `feature/why-seslum` | ✅ Publicado | — |
 | 6 | Proyectos | `feature/projects` → `content/proyectos-por-servicio` | ✅ Publicado (pies de foto a revisión de SESLUM) | — |
+| 13 | Noticias (LinkedIn) | `feature/news` | 🔨 En PR | — |
 | 7 | Alianzas comerciales | `feature/brands` | ✅ Publicado (textos en revisión) | — |
 | 8 | Preguntas frecuentes | `feature/faq` | ✅ Publicado | — |
 | 9 | Contacto | `feature/contact` | ✅ Publicado (pendiente: pruebas de correo desde iCloud) | — |
@@ -364,6 +365,37 @@ Principio: cada archivo tiene una sola razón para cambiar. Detalle del proyecto
 - Se evitaron fotos con rostros de técnicos. Los pies los propuso YiSoft según
   lo que se ve en cada foto; ⏳ revisión de SESLUM.
 
+### 13 · Noticias
+
+- `#noticias`, después de Proyectos, con enlace "Noticias" en el menú (cabe en
+  una línea desde 1180 px). Se activó el 01/dic/2026, cuando SESLUM tuvo las
+  tres publicaciones acordadas en la propuesta (opción A: publicación integrada
+  de LinkedIn, decisión de Adrián).
+- Contenido en `src/content/sections/news.json`. Por publicación: `urn` (el
+  identificador que trae el código de LinkedIn "Insertar esta publicación",
+  `urn:li:share:…` o `urn:li:ugcPost:…`), `date` (AAAA-MM-DD), `height` (alto
+  del iframe en px), `title` y `excerpt` (primera frase y extracto, tal cual del
+  texto de SESLUM). `news-content.ts` valida el URN con un patrón estricto, la
+  fecha, la altura (300–1200), los textos, que no haya repetidas y un mínimo de
+  tres; ordena de la más reciente a la más antigua y arma el iframe, el enlace y
+  la fecha en español.
+- Cada tarjeta muestra autor, fecha, título y extracto con "Ver publicación". El
+  iframe de LinkedIn solo se inserta con ese clic (`NewsPost`): al cargar, manda
+  datos de seguimiento (`linkedin.com/li/track`) y guarda cookies, así que lo
+  decide el visitante y no se carga nada antes. El texto propio sí lo indexa
+  Google. Al cargarse, el foco pasa al iframe, la tarjeta crece al alto de la
+  publicación (sigue a un clic: no cuenta como CLS) y se publica
+  `news_post_open`. El iframe va con `sandbox` (scripts, mismo origen de
+  LinkedIn, ventanas emergentes y acceso a almacenamiento tras el clic) y
+  `referrerpolicy="strict-origin-when-cross-origin"`.
+- La CSP solo suma `frame-src https://www.linkedin.com`.
+- "Síguenos en LinkedIn" usa `site.json` (`social.linkedin`), que también
+  activa el ícono del pie y el `sameAs` del JSON-LD.
+- **Agregar una publicación:** en LinkedIn, `⋯` → "Insertar esta publicación",
+  copiar el URN del `src`; agregar el objeto en `posts` con su fecha, título y
+  extracto, y el alto: el del código de LinkedIn sirve de punto de partida, se
+  ajusta para que en la columna de 3 no quede blanco abajo ni se corte.
+
 ### 8 · Preguntas frecuentes
 
 - `#faq` sobre el fondo alterno: encabezado y acordeón de 8 preguntas en una columna centrada. Se
@@ -634,6 +666,7 @@ Qué permite la CSP en GTM:
 | `click_whatsapp` | Clic en cualquier enlace de WhatsApp | `source` |
 | `click_phone` | Clic en un enlace `tel:` | `source` |
 | `click_email` | Clic en un enlace `mailto:` | `source` |
+| `news_post_open` | Se carga una publicación de LinkedIn en Noticias | `post_id`, `post_date` |
 
 `source`: `header`, `hero`, `contact`, `footer`, `floating` o `form`. Los eventos
 se conectan en los bloques que contienen esos enlaces.
@@ -679,7 +712,6 @@ node scripts/responsive-shots.mjs --url http://localhost:8788 --section <slug>
 | `network-dependency-tree-insight` como advertencia en Lighthouse | Es un *insight* informativo de Lighthouse 12.6 que no afecta la calificación; el preset lo evalúa como error | 28/sep/2026 | Que el preset de LHCI lo excluya |
 | `legacy-javascript-insight` como advertencia en Lighthouse | Next.js mete siempre en su bundle principal un módulo de polyfills (`Array.prototype.at`, `flat`, `Object.fromEntries`, ~13 KB) que no se puede quitar por configuración. Es parte del costo de haber elegido Next; no afecta la calificación de Performance | 28/sep/2026 | Que Next permita desactivar `polyfill-module` para navegadores modernos |
 | `@next/next/no-img-element` apagado | Con exportación estática, `next/image` no optimiza y además escribe `style="color:transparent"`, que la CSP bloquea. Las imágenes se entregan ya optimizadas (WebP, `srcset`, `width`/`height`) | 28/sep/2026 | Un loader de imágenes que no escriba estilos en línea |
-| `GHSA-vfj7-8cjw-p6xm` (`braces`) aceptado hasta el 05/nov/2026 en `audit-allowlist.json` y `osv-scanner.toml` | Aviso high sin parche publicado (afecta hasta la 3.0.3, la última). Solo entra por `eslint-config-next`, dependencia de desarrollo: no llega al sitio y solo procesa patrones de la configuración propia. `scripts/audit-gate.mjs` acepta ese ID exacto; cualquier otro aviso high/critical sigue fallando, y al vencer la fecha también | 05/oct/2026 | Que `braces` publique la versión corregida y `micromatch`/`fast-glob` la adopten; entonces se quitan las dos entradas |
 | ESLint 9 en lugar de 10 (Dependabot ignora sus versiones mayores) | `eslint-plugin-react` (incluido en `eslint-config-next`) todavía no es compatible con ESLint 10: el lint del CI falla con "contextOrFilename.getFilename is not a function" | 28/sep/2026 | Soporte de ESLint 10 en `eslint-plugin-react`; entonces se quita el `ignore` de `.github/dependabot.yml` |
 | TypeScript 6 en lugar de 7 (Dependabot ignora sus versiones mayores) | `typescript-eslint` todavía no soporta TypeScript 7: el lint del CI falla con "does not support TS 7.0" | 29/sep/2026 | Soporte de TypeScript 7 en `typescript-eslint`; entonces se quita el `ignore` de `.github/dependabot.yml` |
 
@@ -1078,6 +1110,25 @@ anterior desde el panel de Pages. Para volver a la página en construcción:
   es donde aparecen los dominios bloqueados. Costo: el CI ya no mide cuánto pesa
   el contenedor; si marketing agrega etiquetas, revisar a mano en PageSpeed
   Insights sobre `seslum.com.mx`.
+- **01/dic/2026** — Noticias activada con tres publicaciones de LinkedIn
+  (opción A de la propuesta: publicación integrada). Las publicaciones se cargan
+  con un clic y no al llegar, en PC y en celular: el iframe de LinkedIn manda
+  seguimiento y guarda cookies en cuanto carga, y así no depende del banner.
+  Para no romper la alternancia de fondos (05/oct) se invirtieron los de
+  Servicios, Sectores, Por qué SESLUM y Proyectos: con una sección más, invertir
+  las de abajo habría dejado Contacto y el pie con el mismo fondo. El ícono de
+  LinkedIn pasó a `LineIcon/linkedin.ts` para compartirlo con el pie, y
+  `ButtonLink` acepta `external` (otra pestaña con `noopener noreferrer`).
+- **01/dic/2026** — Dependencias con avisos high/critical corregidas (el gate
+  fallaba en todos los PRs): `next` y `eslint-config-next` 16.4.0 → 16.4.6
+  (GHSA-2464-fhr4-w9xw y GHSA-673q-mjm6-r5xr, ejecución remota de código, y
+  GHSA-p3m5-59mp-jv5r; el sitio es exportación estática y no usa esas rutas del
+  servidor de Next, pero el gate no distingue y no se acepta excepción con
+  parche publicado), `wrangler` → 4.170, `undici` ≥ 7.30.2 y `ws` ≥ 8.22.3 por
+  `overrides` (`miniflare` fija `ws` 8.21.0), y `zod` y `cross-spawn` por
+  `npm audit fix`. `npm audit` queda en 0. Se quitó la excepción de `braces`
+  (venció el 05/nov y el aviso ya no aparece) de `audit-allowlist.json` y
+  `osv-scanner.toml`.
 
 ---
 

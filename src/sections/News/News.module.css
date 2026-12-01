@@ -1,0 +1,200 @@
+/**
+ * Noticias: encabezado con el botón de seguir a la derecha desde 768 px y las
+ * publicaciones en una columna en móvil y en tres desde 960 px.
+ *
+ * Las tarjetas de una fila se estiran a la misma altura mientras muestran el
+ * texto; al cargar una publicación, la tarjeta crece a la altura del iframe (la
+ * altura se fija por publicación en news.json porque el contenido de LinkedIn no
+ * se puede medir desde el sitio). Ese crecimiento sigue a un clic, así que no
+ * cuenta como desplazamiento inesperado (CLS).
+ */
+
+.news {
+  padding-block: var(--space-section);
+  background-color: var(--color-bg-alt);
+}
+
+.head {
+  display: grid;
+  gap: var(--space-6);
+  margin-bottom: var(--space-8);
+}
+
+.head > header {
+  margin-bottom: 0;
+}
+
+.follow {
+  justify-self: start;
+}
+
+.followIcon {
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  margin-right: var(--space-2);
+}
+
+.grid {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-surface);
+}
+
+.facade {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--card-padding);
+  background-image: linear-gradient(165deg, var(--color-surface) 0%, var(--color-bg-alt) 100%);
+}
+
+.byline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--tap-target-min);
+  height: var(--tap-target-min);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.badgeIcon {
+  width: var(--icon-md);
+  height: var(--icon-md);
+}
+
+.bylineText {
+  display: grid;
+}
+
+.author {
+  font-weight: var(--fw-bold);
+}
+
+.date {
+  color: var(--color-text-subtle);
+  font-size: var(--fs-small);
+}
+
+.title {
+  margin-top: var(--space-2);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  text-wrap: pretty;
+}
+
+.excerpt {
+  color: var(--color-text-muted);
+  line-height: var(--lh-body);
+  text-wrap: pretty;
+}
+
+.load {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.loadButton {
+  min-height: var(--tap-target-min);
+  padding: var(--space-3) var(--space-6);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+}
+
+.loadButton:hover {
+  background-color: var(--color-accent-hover);
+}
+
+.loadButton:focus-visible {
+  outline: var(--line-thick) solid currentColor;
+  outline-offset: calc(-1 * var(--space-2));
+}
+
+.note {
+  color: var(--color-text-subtle);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  border: 0;
+  background-color: var(--color-paper);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-inline: var(--space-4);
+  border-top: var(--border-width) solid var(--color-line);
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--tap-target-min);
+  color: var(--color-accent);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  text-decoration: none;
+}
+
+.open:hover {
+  color: var(--color-accent-hover);
+}
+
+.openIcon {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+@media (min-width: 768px) {
+  .head {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    margin-bottom: var(--space-10);
+  }
+
+  .follow {
+    justify-self: end;
+  }
+}
+
+@media (min-width: 960px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+  }
+
+  .card:not([data-loaded]) {
+    align-self: stretch;
+  }
+}
