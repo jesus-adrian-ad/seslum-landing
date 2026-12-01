@@ -16,6 +16,7 @@ import heroJson from "@/content/sections/hero.json";
 import projectsJson from "@/content/sections/projects.json";
 import privacyJson from "@/content/pages/privacy.json";
 import navbarJson from "@/content/sections/navbar.json";
+import newsJson from "@/content/sections/news.json";
 import sectorsJson from "@/content/sections/sectors.json";
 import servicesJson from "@/content/sections/services.json";
 import whySeslumJson from "@/content/sections/why-seslum.json";
@@ -23,6 +24,7 @@ import siteJson from "@/content/site.json";
 import { parseBrandsContent } from "@/lib/brands-content";
 import { parseContactContent } from "@/lib/contact-links";
 import { parseFaqContent } from "@/lib/faq-content";
+import { parseNewsContent } from "@/lib/news-content";
 import { parseHeroContent } from "@/lib/hero-content";
 import { parseProjectsContent } from "@/lib/projects-content";
 import { parseSectorsContent } from "@/lib/sectors-content";
@@ -35,6 +37,7 @@ import type {
   ContactContent,
   ContactFormContent,
   FaqContent,
+  NewsContent,
   FooterContent,
   HeroContent,
   NavbarContent,
@@ -71,6 +74,8 @@ export const footer: FooterContent = footerJson;
 export const consent: ConsentContent = consentJson;
 
 export const privacy: PrivacyContent = privacyJson;
+
+export const news: NewsContent = parseNewsContent(newsJson);
 
 export const brands: BrandsContent = parseBrandsContent(brandsJson);
 

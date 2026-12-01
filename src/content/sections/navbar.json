@@ -29,6 +29,11 @@
       "href": "#proyectos"
     },
     {
+      "id": "noticias",
+      "label": "Noticias",
+      "href": "#noticias"
+    },
+    {
       "id": "contacto",
       "label": "Contacto",
       "href": "#contacto"

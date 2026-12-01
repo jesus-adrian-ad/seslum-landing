@@ -9,7 +9,7 @@ import { ComingSoon } from "@/components/ComingSoon/ComingSoon";
 import { ScrollReveal } from "@/components/ScrollReveal/ScrollReveal";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat/WhatsAppFloat";
 import { serviceOptions } from "@/lib/contact-form";
-import { brands, comingSoon, contact, contactForm, faq, footer, hero, navbar, projects, sectors, services, site, whySeslum } from "@/lib/content";
+import { brands, comingSoon, contact, contactForm, faq, footer, hero, navbar, news, projects, sectors, services, site, whySeslum } from "@/lib/content";
 import { buildEnv, isComingSoon } from "@/lib/env";
 import { Brands } from "@/sections/Brands/Brands";
 import { Contact } from "@/sections/Contact/Contact";
@@ -17,12 +17,13 @@ import { Faq } from "@/sections/Faq/Faq";
 import { Footer } from "@/sections/Footer/Footer";
 import { Hero } from "@/sections/Hero/Hero";
 import { Navbar } from "@/sections/Navbar/Navbar";
+import { News } from "@/sections/News/News";
 import { Projects } from "@/sections/Projects/Projects";
 import { Sectors } from "@/sections/Sectors/Sectors";
 import { Services } from "@/sections/Services/Services";
 import { WhySeslum } from "@/sections/WhySeslum/WhySeslum";
 
-const REVEAL_ROOT_IDS = [services.id, sectors.id, whySeslum.id, brands.id, faq.id, contact.id, footer.id];
+const REVEAL_ROOT_IDS = [services.id, sectors.id, whySeslum.id, news.id, brands.id, faq.id, contact.id, footer.id];
 
 export default function HomePage() {
   if (isComingSoon) {
@@ -37,6 +38,7 @@ export default function HomePage() {
         <Sectors content={sectors} />
         <WhySeslum content={whySeslum} />
         <Projects content={projects} />
+        <News content={news} linkedin={site.social.linkedin} />
         <Brands content={brands} />
         <Faq content={faq} />
         <Contact

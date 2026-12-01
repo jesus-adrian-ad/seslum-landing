@@ -1,0 +1,36 @@
+{
+  "id": "noticias",
+  "eyebrow": "Desde LinkedIn",
+  "title": "Noticias",
+  "lead": "Así avanzamos: obras entregadas, alianzas y lo que sigue para Grupo SESLUM.",
+  "author": "Grupo SESLUM",
+  "followLabel": "Síguenos en LinkedIn",
+  "loadLabel": "Ver publicación",
+  "loadNote": "Se carga desde LinkedIn, que puede guardar cookies en su navegador.",
+  "openLabel": "Abrir en LinkedIn",
+  "newTabHint": "(se abre en otra pestaña)",
+  "frameTitle": "Publicación de Grupo SESLUM en LinkedIn del {date}",
+  "posts": [
+    {
+      "urn": "urn:li:ugcPost:7531798637824081922",
+      "date": "2026-11-26",
+      "height": 620,
+      "title": "¡Una gran oportunidad para seguir aprendiendo y fortaleciendo relaciones!",
+      "excerpt": "Asistimos al Encuentro de Cierre de Año e Integración Securi-Mart 2026, donde conocimos tecnologías y soluciones de Silent Knight, Farenhyt y MOBOTIX."
+    },
+    {
+      "urn": "urn:li:share:7526410502604840960",
+      "date": "2026-11-11",
+      "height": 660,
+      "title": "La seguridad no termina cuando se instala un sistema.",
+      "excerpt": "Para mantener su funcionamiento, es importante contar con revisiones periódicas y un mantenimiento adecuado."
+    },
+    {
+      "urn": "urn:li:ugcPost:7526408219020374016",
+      "date": "2026-11-11",
+      "height": 705,
+      "title": "Cada proyecto tiene necesidades diferentes.",
+      "excerpt": "Por eso creemos que la mejor manera de comenzar a trabajar juntos es escuchando y conociendo a nuestros clientes."
+    }
+  ]
+}

@@ -11,7 +11,8 @@
  */
 
 import { ContactIcon } from "@/components/ContactIcon/ContactIcon";
-import { LineIcon, type LineShape } from "@/components/LineIcon/LineIcon";
+import { LineIcon } from "@/components/LineIcon/LineIcon";
+import { LINKEDIN_SHAPES } from "@/components/LineIcon/linkedin";
 import { ANALYTICS_EVENTS, trackingAttributes } from "@/lib/analytics";
 import { CONSENT_OPEN_ATTRIBUTE } from "@/lib/consent-runtime";
 import { emailHref, phoneHref, whatsappHref } from "@/lib/contact-links";
@@ -20,13 +21,6 @@ import { officesInline } from "@/lib/offices";
 import { PRIVACY_PATH } from "@/lib/privacy";
 import type { FooterContent, ImageAsset, NavLink, ServicesContent, SiteContent } from "@/types/content";
 import styles from "./Footer.module.css";
-
-const LINKEDIN: readonly LineShape[] = [
-  { kind: "path", d: "M8 13v13" },
-  { kind: "circle", cx: 8, cy: 7.5, r: 1.6, dot: true },
-  { kind: "path", d: "M14.5 26v-8a4.5 4.5 0 019 0v8" },
-  { kind: "path", d: "M14.5 13v13" },
-];
 
 const EXTERNAL_LINK = { target: "_blank", rel: "noopener noreferrer" } as const;
 
@@ -61,7 +55,7 @@ export function Footer({ content, site, navigation, services, logo }: FooterProp
               {site.social.linkedin ? (
                 <li>
                   <a className={styles.socialLink} href={site.social.linkedin} aria-label={`${content.social.linkedin} ${content.newTabHint}`} {...EXTERNAL_LINK}>
-                    <LineIcon shapes={LINKEDIN} className={styles.socialIcon} strokeWidth={2} />
+                    <LineIcon shapes={LINKEDIN_SHAPES} className={styles.socialIcon} strokeWidth={2} />
                   </a>
                 </li>
               ) : null}

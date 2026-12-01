@@ -6,6 +6,7 @@
 
 .services {
   padding-block: var(--space-section);
+  background-color: var(--color-bg-alt);
 }
 
 .groups {
