@@ -1,5 +1,5 @@
 /**
- * Sectores: fondo alterno, tira de pestañas deslizable en móvil y, desde 900 px,
+ * Sectores: tira de pestañas deslizable en móvil y, desde 900 px,
  * lista vertical junto al panel de detalle. El panel activo entra con un leve
  * desplazamiento y su ícono se vuelve a dibujar cada vez que cambia el sector.
  *
@@ -11,7 +11,6 @@
 
 .sectors {
   padding-block: var(--space-section);
-  background-color: var(--color-bg-alt);
 }
 
 .layout {

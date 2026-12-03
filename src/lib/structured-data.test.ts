@@ -22,9 +22,13 @@ describe("buildLocalBusinessSchema", () => {
     expect(schema.image).toBe(`${site.url}${site.seo.image.src}`);
   });
 
-  it("omits sameAs while there is no LinkedIn profile", () => {
-    expect(site.social.linkedin).toBeNull();
-    expect(schema).not.toHaveProperty("sameAs");
+  it("links the LinkedIn company page as sameAs", () => {
+    expect(schema.sameAs).toEqual([site.social.linkedin]);
+  });
+
+  it("omits sameAs without a LinkedIn profile", () => {
+    const withoutProfile = buildLocalBusinessSchema({ ...site, social: { linkedin: null } });
+    expect(withoutProfile).not.toHaveProperty("sameAs");
   });
 });
 

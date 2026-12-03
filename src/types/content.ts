@@ -316,6 +316,53 @@ export interface FaqContent {
   readonly items: readonly FaqItem[];
 }
 
+export interface NewsPostSource {
+  readonly urn: string;
+  readonly date: string;
+  readonly height: number;
+  readonly title: string;
+  readonly excerpt: string;
+}
+
+export interface NewsLabels {
+  readonly author: string;
+  readonly loadLabel: string;
+  readonly loadNote: string;
+  readonly openLabel: string;
+  readonly newTabHint: string;
+}
+
+export interface NewsSource extends NewsLabels {
+  readonly id: string;
+  readonly eyebrow: string;
+  readonly title: string;
+  readonly lead: string;
+  readonly followLabel: string;
+  readonly frameTitle: string;
+  readonly posts: readonly NewsPostSource[];
+}
+
+export interface NewsPost {
+  readonly id: string;
+  readonly date: string;
+  readonly dateLabel: string;
+  readonly height: number;
+  readonly title: string;
+  readonly excerpt: string;
+  readonly embedSrc: string;
+  readonly postUrl: string;
+  readonly frameTitle: string;
+}
+
+export interface NewsContent extends NewsLabels {
+  readonly id: string;
+  readonly eyebrow: string;
+  readonly title: string;
+  readonly lead: string;
+  readonly followLabel: string;
+  readonly posts: readonly NewsPost[];
+}
+
 export const CONTACT_CHANNEL_KINDS = ["whatsapp", "email", "phone"] as const;
 
 export type ContactChannelKind = (typeof CONTACT_CHANNEL_KINDS)[number];
